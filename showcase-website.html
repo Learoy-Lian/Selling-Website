@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elevate Create - Digital Creative Studio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0f1a;
+      --bg-subtle: #1a1d2e;
+      --fg: #e8e8f0;
+      --muted: #a8a8c0;
+      --accent: #00d4aa;
+      --accent-dim: rgba(0, 212, 170, 0.15);
+      --card: #1a1f2e;
+      --border: #2a3040;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      margin: 0;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: #a3cc00; }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.5rem 2rem;
+      background: rgba(10, 10, 15, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--fg); }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 2rem 2rem;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-dim);
+      padding: 0.5rem 1rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.03em;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), #a3cc00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 3rem;
+    }
+
+    /* Services Grid */
+    .services {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+
+    .service-card .tech-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: var(--accent-dim);
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-top: 1rem;
+    }
+
+    /* Portfolio Preview */
+    .portfolio {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+
+    .portfolio-filters {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .portfolio-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .portfolio-image {
+      width: 100%;
+      height: 200px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .portfolio-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .portfolio-item:hover .portfolio-image img {
+      transform: scale(1.05);
+    }
+
+    .portfolio-info {
+      padding: 1.5rem;
+    }
+
+    .portfolio-info h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .portfolio-info span {
+      color: var(--muted);
+      font-size: 0.8125rem;
+    }
+
+    /* Contact */
+    .contact {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact p {
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .contact-form {
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.875rem 1rem;
+      border-radius: 8px;
+      color: var(--fg);
+      font-size: 0.9375rem;
+      margin-bottom: 1rem;
+      font-family: inherit;
+    }
+
+    .contact-form button {
+      width: 100%;
+      background: var(--accent);
+      border: none;
+      padding: 0.875rem 1rem;
+      border-radius: 8px;
+      color: var(--bg);
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .contact-form button:hover {
+      background: #a3cc00;
+    }
+
+    /* Footer */
+    footer {
+      padding: 3rem 2rem;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    footer p {
+      font-size: 0.875rem;
+    }
+
+    /* Mobile Nav */
+    .mobile-nav-btn {
+      display: none;
+      background: transparent;
+      border: none;
+      color: var(--fg);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 60%;
+        max-width: 400px;
+        height: 100vh;
+        background: var(--bg);
+        flex-direction: column;
+        justify-content: center;
+        gap: 2rem;
+        padding: 2rem;
+      }
+
+      .nav-links.active { display: flex; }
+
+      .mobile-nav-btn { display: block; }
+
+      .hero h1 { font-size: 2.5rem; }
+
+      .services-grid, .portfolio-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="logo">Elevate Create</a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="mobile-nav-btn" aria-label="Open menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">WEBSITE & BRAND CREATION</div>
+      <h1>I build <span>websites</span>, <span>social platforms</span>, and <span>targeted ads</span> <span>for your business</span>.</h1>
+      <p>Turn your vision into a digital presence — polished websites, engaged communities, and campaigns that convert.</p>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services">
+    <div class="section-header">
+      <h2>What I Deliver</h2>
+      <p>End-to-end digital solutions tailored to your brand</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Professional Websites</h3>
+        <p>I build custom, responsive websites for entrepreneurs and businesses that reflect your brand identity and engage visitors from first click to conversion.</p>
+        <div class="tech-badge">React · Next.js · HTML/CSS</div>
+      </div>
+
+      <div class="service-card">
+        <h3>Social Media Platforms</h3>
+        <p>I create full-featured social platforms with user authentication, content feeds, engagement tools, and community management for clients who want their own networks.</p>
+        <div class="tech-badge">Node.js · MongoDB · Real-time</div>
+      </div>
+
+      <div class="service-card">
+        <h3>Targeted Ads & Campaigns</h3>
+        <p>I set up data-driven advertising campaigns across platforms that reach the right audience with messaging that converts for my clients.</p>
+        <div class="tech-badge">Meta Ads · Google Ads · Analytics</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="section-header">
+      <h2>I Help You Build</h2>
+      <p>Ready to transform your digital presence? I'm available for new projects and collaborations.</p>
+    </div>
+
+    <form class="contact-form" id="contact-form">
+      <input type="text" name="name" placeholder="Your name" required>
+      <input type="email" name="email" placeholder="Your email" required>
+      <select name="service">
+        <option value="website">Professional Website</option>
+        <option value="platform">Social Media Platform</option>
+        <option value="ads">Targeted Ads & Campaigns</option>
+        <option value="full">Full Digital Solution</option>
+      </select>
+      <textarea name="message" rows="4" placeholder="Tell me about your project..." required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Elevate Create Digital Creative Studio</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module">
+    import { createApp } from 'https://cdn.jsdelivr.net/npm/vue@3/dist/vue.esm.browser.js';
+
+    // Portfolio data
+    const projects = [
+      {
+        id: 1,
+        title: "E-Commerce Store",
+        category: "websites",
+        description: "Full-featured online store with payment processing, inventory management, and responsive design.",
+        image: "https://via.placeholder.com/400x300/1a1a24/ffffff?text=E-Commerce"
+      },
+      {
+        id: 2,
+        title: "Community Platform",
+        category: "platforms",
+        description: "Social network with user profiles, activity feeds, messaging, and notification system.",
+        image: "https://via.placeholder.com/400x300/1a1a24/ffffff?text=Community"
+      },
+      {
+        id: 3,
+        title: "Lead Generation Ads",
+        category: "ads",
+        description: "Meta + Google ad campaign setup with audience targeting, creative assets, and conversion tracking.",
+        image: "https://via.placeholder.com/400x300/1a1a24/ffffff?text=Ads"
+      },
+      {
+        id: 4,
+        title: "Portfolio Site",
+        category: "websites",
+        description: "Minimalist personal website showcasing work, with smooth animations and dark mode.",
+        image: "https://via.placeholder.com/400x300/1a1a24/ffffff?text=Portfolio"
+      },
+      {
+        id: 5,
+        title: "Client Dashboard",
+        category: "platforms",
+        description: "SaaS dashboard with data visualization, user management, and role-based access controls.",
+        image: "https://via.placeholder.com/400x300/1a1a24/ffffff?text=Dashboard"
+      },
+      {
+        id: 6,
+        title: "Seasonal Campaign",
+        category: "ads",
+        description: "Holiday ad campaign across multiple platforms with A/B testing and performance optimization.",
+        image: "https://via.placeholder.com/400x300/1a1a24/ffffff?text=Campaign"
+      }
+    ];
+
+    // Render portfolio items
+    function renderProjects(filter = 'all') {
+      const grid = document.getElementById('portfolio-grid');
+      const filtered = filter === 'all'
+        ? projects
+        : projects.filter(p => p.category === filter);
+
+      grid.innerHTML = filtered.map(project => `
+        <div class="portfolio-item" data-category="${project.category}">
+          <div class="portfolio-image">
+            <img src="${project.image}" alt="${project.title}">
+          </div>
+          <div class="portfolio-info">
+            <h3>${project.title}</h3>
+            <span>${project.category.charAt(0).toUpperCase() + project.category.slice(1)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Filter functionality
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProjects();
+
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderProjects(btn.dataset.filter);
+        });
+      });
+
+      // Mobile nav
+      const navLinks = document.querySelector('.nav-links');
+      const mobileBtn = document.querySelector('.mobile-nav-btn');
+
+      mobileBtn.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+      });
+
+      // Form submission
+      const form = document.getElementById('contact-form');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData);
+        // In a real implementation, this would send to learoylian@gmail.com
+        alert(`Thank you, ${data.name}! Your message has been received. I'll review it at learoylian@gmail.com and get back to you shortly.`);
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>
