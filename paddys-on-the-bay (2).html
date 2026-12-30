@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paddy’s on the Bay | Throgs Neck, Bronx</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f7f8;--ink:#10263a;--navy:#10263a;--green:#1d6b4f;--line:#b9ccd3}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1b29;--ink:#e6eef1;--green:#7cc9a6;--line:#2c4356}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Source Sans 3",sans-serif}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.15}
+header{background:var(--navy);color:#fff;text-align:center;padding:28px 16px 0}
+h1{font-size:clamp(2.2rem,7vw,4rem);margin:0}
+nav{display:flex;justify-content:center;gap:8px;margin-top:20px}
+nav button{font:600 1.05rem "Source Sans 3",sans-serif;background:none;color:#fff;border:0;border-bottom:4px solid transparent;padding:10px 18px;cursor:pointer}
+nav button[aria-selected=true]{border-color:#7cc9a6}
+main{max-width:920px;margin:auto;padding:24px 16px}
+figure{margin:0 0 24px;text-align:center}
+figure img{width:100%;height:clamp(240px,50vw,500px);object-fit:cover;background:var(--line)}
+figcaption,small{font-size:.85rem}
+a{color:var(--green)}
+.center{text-align:center}
+.cols{columns:2 320px;column-gap:48px}
+section.group{break-inside:avoid;margin-bottom:24px}
+h3{color:var(--green);border-bottom:2px solid var(--line);padding-bottom:4px}
+ul{list-style:none;padding:0;margin:0}
+li{display:flex;justify-content:space-between;gap:16px;padding:3px 0}
+footer{text-align:center;padding:24px 16px;border-top:1px solid var(--line)}
+iframe{width:100%;height:420px;border:1px solid var(--line);background:#fff}
+.btn{display:inline-block;background:#1d6b4f;color:#fff;padding:10px 18px;margin:4px;border-radius:4px;text-decoration:none}
+nav{flex-wrap:wrap}
+html{scroll-behavior:smooth}
+header{background:#0a1d30;padding:22px 16px 10px}
+header p{margin:4px 0;color:#f2c14e}
+nav{position:sticky;top:0;z-index:5;background:#0a1d30;margin:0;box-shadow:0 3px 10px #0005}
+nav button[aria-selected=true]{border-color:#f2c14e;color:#f2c14e}
+.hero{position:relative;width:100vw;margin:-24px 0 0 calc(50% - 50vw);min-height:min(78vh,640px);display:flex;align-items:flex-end;justify-content:center;background:#10263a}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero div{position:relative;width:100%;padding:120px 16px 40px;color:#fff;background:linear-gradient(transparent,#06121fee 55%)}
+.hero h2{font-size:clamp(2.2rem,6vw,4.2rem);max-width:15em;margin:0 auto}
+.btn{font:600 1.05rem "Source Sans 3",sans-serif;border:2px solid #f2c14e;background:#f2c14e;color:#0a1d30;cursor:pointer}
+.btn.alt{background:transparent;color:#fff}
+#home>p .btn{color:#0a1d30}
+h2{font-size:2rem;margin-top:48px}
+.hero h2{margin-top:0}
+body{overflow-x:hidden}
+:root,:root{color-scheme:dark;--bg:#0a1d30;--ink:#eef3f5;--green:#f2c14e;--line:#f2c14e55}
+header,nav{background:#06121f}
+nav{border-bottom:2px solid #f2c14e}
+h1{color:#f2c14e}
+h2{text-align:center}
+h2::after{content:"";display:block;width:72px;height:3px;background:#f2c14e;margin:12px auto 20px}
+.hero h2::after{display:none}
+section.group,#history{background:#102a43;border:1px solid var(--line);border-radius:10px;padding:8px 22px 20px}
+h3{text-align:center}
+li{border-bottom:1px dotted #ffffff30;padding:7px 0}
+li span+span{color:#f2c14e;font-weight:600;white-space:nowrap}
+iframe,#gallery a{border:2px solid var(--line);border-radius:10px;box-sizing:border-box}
+#gallery a{overflow:hidden;background:#102a43;text-decoration:none;padding-bottom:10px;transition:transform .2s,border-color .2s}
+#gallery a:hover,#gallery a:focus-visible{transform:translateY(-4px);border-color:#f2c14e}
+.btn,#home>p .btn{background:#f2c14e;color:#0a1d30;border:2px solid #f2c14e;border-radius:6px}
+.btn.alt{background:transparent;color:#fff}
+#open{font-weight:600;color:#f2c14e;margin-top:24px}
+footer{background:#06121f;border-top:2px solid #f2c14e}
+@media(prefers-reduced-motion:reduce){#gallery a{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Paddy’s on the Bay</h1>
+<p>Throgs Neck, the Bronx</p>
+
+</header>
+<nav role="tablist">
+<button role="tab" data-t="home">Home</button>
+<button role="tab" data-t="menu">Menu</button>
+<button role="tab" data-t="events">Events and specials</button>
+<button role="tab" data-t="gallery">Gallery</button>
+<button role="tab" data-t="history">Our story</button>
+</nav>
+<main>
+<div id="home" class="center">
+<div class="hero">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/ThrogsNeckBridge.jpg?width=2000" alt="The Throgs Neck Bridge over the East River">
+<div><h2>Good food, honest drinks and that bridge view</h2>
+<p>Waterside bar and restaurant at 50 Pennyfield Avenue</p>
+<button class="btn" onclick="show('menu');scrollTo(0,0)">See the menu</button> <a class="btn alt" href="tel:7184306651">Call (718) 430-6651</a></div>
+</div>
+<p><small><a href="https://commons.wikimedia.org/wiki/File:ThrogsNeckBridge.jpg">Bridge photo source and license</a></small></p>
+<p id="open" aria-live="polite"></p>
+<p><a class="btn" href="tel:7184306651">Call us</a> <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=50+Pennyfield+Ave+Bronx+NY+10465">Get directions</a> <a class="btn" href="http://paddysonthebay.com/shop/index.php">Shop</a></p>
+<h2>Come on over</h2>
+<p>A full menu, daily food and drink specials, and live music every Sunday. The restaurant is open to everyone; you must be over 23 to enter the bar area.</p>
+<p><strong>Open daily, 11 am to 2 am</strong><br>50 Pennyfield Avenue, Bronx, NY 10465<br><a href="tel:7184306651">(718) 430-6651</a></p>
+<iframe title="Map to Paddy’s" loading="lazy" src="https://www.google.com/maps?q=50+Pennyfield+Ave+Bronx+NY+10465&output=embed"></iframe>
+<h2>Seen on Fox 5</h2>
+<iframe title="Paddy’s on Fox 5" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/uXPSpU92rdY?rel=0"></iframe>
+<h2>Join the email list</h2>
+<iframe title="Email signup" loading="lazy" src="https://paddysonthebay.com/paddysform/paddysform.html"></iframe>
+</div>
+<div id="menu" hidden><div class="cols" id="list"></div><p class="center"><small>All entrées include a green salad or cup of chowder. Sandwiches, burgers and wraps come with fries and a pickle. Prices may change.</small></p></div>
+<div id="events" class="center" hidden>
+<h2>Live music every Sunday</h2><p>With beer, shot and food specials.</p>
+<h2>Specials</h2>
+<iframe title="Specials" loading="lazy" src="https://docs.google.com/presentation/d/1_LxuT2Qu1AZ-7QAm3XVha6iwJuqdzklIPyogHtzsctk/embed?start=true&loop=true&delayms=3000"></iframe>
+<h2>Event calendar</h2>
+<iframe title="Event calendar" loading="lazy" src="https://calendar.google.com/calendar/embed?src=onthebaypaddys%40gmail.com&ctz=America%2FNew_York"></iframe>
+</div>
+<div id="gallery" class="center" hidden><h2>Around the Bay</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px"><a href="http://www.paddysonthebay.com/Paddys%20Gallery/A%20LOOK%20AROUND%20THE%20BAY/index.html"><img src="https://paddysonthebay.com/Paddys/o%20%281%29.jpg" alt="" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover"><br>A look around</a><a href="http://www.paddysonthebay.com/Paddys%20Gallery/FOOD%20AND%20DRINKS/index.html"><img src="https://paddysonthebay.com/Paddys/8fb7e258d79e11e28a6522000a9f17d4_7.jpg" alt="" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover"><br>Food and drinks</a><a href="http://www.paddysonthebay.com/Paddys%20Gallery/CHARITY%20GOLF/index.html"><img src="https://paddysonthebay.com/Paddys/891913_354057571369225_269268847_o.jpg" alt="" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover"><br>Charity golf</a><a href="http://www.paddysonthebay.com/Paddys%20Gallery/METLIFE%20STADIUM/index.html"><img src="https://paddysonthebay.com/Paddys/557538_273165362791780_525213295_n.jpg" alt="" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover"><br>MetLife Stadium</a><a href="http://www.paddysonthebay.com/Paddys%20Gallery/NIGHTMARE%20AT%20THE%20BAY%20%2715/index.html"><img src="https://paddysonthebay.com/Paddys/12010548_805910352850609_8093883493589769868_o.jpg" alt="" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover"><br>Nightmare at the Bay 2015</a></div></div>
+<div id="history" hidden>
+<h2>A neighborhood spot on the water’s edge</h2>
+<p>Business records list Paddy Doherty’s Alehouse at 50 Pennyfield Avenue as operating since 2005. Today it’s known as Paddy’s on the Bay, a bar and restaurant looking out at the Throgs Neck Bridge.</p>
+<p>Over the years Paddy’s has been featured on Fox 5 and has shared photos from charity golf outings, trips to MetLife Stadium and its 2015 “Nightmare at the Bay” party. Sunday live music and summer frozen drinks are part of the routine.</p>
+<p>The view has its own story. The bridge opened in 1961, and the neighborhood takes its name from John Throckmorton, an early settler of the 1640s.</p>
+</div>
+</main>
+<footer>
+<a href="https://instagram.com/paddysonthebay">Instagram</a> &nbsp; <a href="https://www.facebook.com/PaddysOnTheBay">Facebook</a> &nbsp; <a href="mailto:info@paddysonthebay.com">Email us</a>
+<p><small>Please drink responsibly.</small></p>
+</footer>
+<script>
+const M={
+"Appetizers":"Thai Chili Shrimp on the Barbie 16;Shrimp Cocktail 16;Fried Calamari with marinara or buffalo dip 15;Pretzel Sticks with cheese sauce 10;Mozzarella Sticks 10;Chicken Fingers with honey mustard 13;Wings (Buffalo, BBQ, teriyaki or Thai chili) 16;Popcorn Shrimp with spicy mayo 15;Battered Fish Tacos 14;Clam Strips 14;Pulled Pork or Crispy Chicken Quesadilla 14;BBQ Steak Tips on garlic bread 15;Chili Nachos 13;Whole Shebang (wings, fingers, mozzarella sticks, onion rings) 29",
+"Burgers, sandwiches and wraps":"Bay Burger 14;Add bacon, cheese, onions, mushrooms or peppers, each 1;Vegetarian Burger 13;Turkey Club 15;Pulled Pork with cheese 14;Roast Pork with onions and mozzarella 15;Corned Beef on Rye 15;Bacon Jack Chicken 15;Chicken Parmigiana 15;Steak Sandwich 17;Battered Fish Sandwich 14;Shrimp Reuben 17;Chicken Wrap (Caesar, Buffalo, Cajun or crispy ranch) 15;Thai Chili Shrimp Wrap 17",
+"Entrées":"Fish and Chips 20;Chicken Scarpariello with sausage, peppers and potatoes 24;French Onion Chicken 24;Mac and Cheese with Cajun Chicken 24;Chicken Parmigiana with pasta 24;Chicken and Shrimp Fajitas 28;Pasta Carbonara with bacon and chicken 23;Sausage and Broccoli over penne 23;Sautéed Chicken, sundried tomatoes and mozzarella over penne 24",
+"Soups and salads":"Bay Chowder 6;French Onion 7;Chicken Caesar 17;Crispy Chicken Bacon Ranch 17;Blackened Chicken Capricciosa 17;Greek with Cajun Chicken 17;Cobb with Crispy Chicken 16;Substitute shrimp +3;Substitute steak +6",
+"Weekend brunch (until 3 pm)":"Steak and Eggs 23;Brunch Burger 16;Eggs Benedict 15;Bacon, Sausage and Eggs 15;Western Omelette 15;Paddy’s Frittata 16;Bacon, Sausage, Egg and Cheese Toastie 15",
+"Kids":"Mozzarella Sticks with fries 10;Chicken Fingers with fries 12;Burger with fries 12;Pasta with marinara or butter 8",
+"Desserts":"Tiramisu 8;Brownie à la Mode 8;Chocolate Chip Cannoli 8",
+"Sides":"Onion Rings 7;French Fries 6;Vegetables 7;Pasta 7",
+"Draft beer":"Coors Light;Blue Moon;Blue Moon White IPA;Sam Adams Boston Lager;Sam Adams Seasonal;Stella;Bud Light",
+"Bottled beer":"Coors Light;Corona Extra;Corona Light;Twisted Tea;Budweiser;Bud Light;Beck’s;O’Doul’s;Michelob Ultra;Heineken;Heineken Light;Amstel Light;Miller Light",
+"Cocktails":"Arnold Palmer (vodka, lemonade, iced tea);Jockass Iced Tea (Firefly, sour mix, water);Tidal Wave (Stoli, blue curaçao);Shark Attack (tequila, Midori, pineapple);Paddy’s Sangria, white or red",
+"Margaritas and martinis":"Original, strawberry, mango or coconut pineapple margarita;Cosmopolitan, apple, espresso or chocolate martini",
+"Frozen drinks":"Piña Colada;Jameson Colada;Paddy’s Punch;Mango Madness;Miami Vice;Strawberry Daiquiri"};
+document.getElementById('list').innerHTML=Object.entries(M).map(([h,v])=>`<section class="group"><h3>${h}</h3><ul>${v.split(';').map(i=>{const m=i.match(/^(.*) (\+?\d+)$/);return `<li><span>${m?m[1]:i}</span><span>${m?(m[2][0]=='+'?m[2]:'$'+m[2]):''}</span></li>`}).join('')}</ul></section>`).join('');
+const tabs=[...document.querySelectorAll('[data-t]')];
+function show(id){tabs.forEach(b=>{const on=b.dataset.t===id;b.setAttribute('aria-selected',on);document.getElementById(b.dataset.t).hidden=!on})}
+tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));
+show('home');
+const h=+new Intl.DateTimeFormat('en-US',{hour:'numeric',hourCycle:'h23',timeZone:'America/New_York'}).format(new Date());
+document.getElementById('open').textContent=h>=11||h<2?'Open now, until 2 am':'Closed now. Opens at 11 am';
+</script>
+</body>
+</html>
